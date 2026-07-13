@@ -1,0 +1,50 @@
+MLD SERRURERIE, Thème WordPress (installation)
+================================================
+
+CE QUE C'EST
+------------
+Un thème WordPress classique, léger, mobile-first, contenant les 4 pages :
+Accueil, Services, Tarifs, Contact (+ Mentions légales et Politique de
+confidentialité). Le contenu est écrit dans les templates du thème, pas besoin
+de le ressaisir dans l'admin.
+
+INSTALLATION (zip-and-go)
+-------------------------
+1. WordPress admin → Apparence → Thèmes → Ajouter → Téléverser un thème.
+2. Choisir « mld-serrurerie.zip » → Installer → Activer.
+3. À l'activation, le thème crée automatiquement :
+   - les 6 pages (Accueil, Services, Tarifs, Contact, Mentions légales,
+     Politique de confidentialité),
+   - le menu principal (Accueil · Services · Tarifs · Contact),
+   - définit Accueil comme page d'accueil,
+   - active les permaliens « /%postname%/ ».
+4. Ouvrir le site : les 4 pages doivent s'afficher et le menu fonctionner.
+   Si les liens /services, /tarifs renvoient une 404 : Réglages → Permaliens →
+   Enregistrer (une fois) pour rafraîchir les règles de réécriture.
+
+À FAIRE AVANT LA MISE EN LIGNE (voir aussi TASKS.md à la racine du projet)
+--------------------------------------------------------------------------
+- LOGO : header.php → remplacer le logo texte « MLD Serrurerie »
+  (a.brand) par le vrai logo <img> quand le client le fournit.
+- PHOTOS : hero (cylindre) et bloc CTA sont des placeholders CSS.
+  style.css → .hero et .cta-band → ajouter background-image.
+- FAQ (Accueil) : réponses provisoires. Transcrire les vraies Q/R depuis les
+  captures d'écran du brief, puis remplacer dans front-page.php.
+- VITRAGE : 2 puces du bloc « vitrage » étaient incomplètes dans le brief
+  (marquées TODO(copy) dans template-parts/service-details.php), à confirmer.
+- LÉGAL : compléter SIRET + hébergeur dans page-mentions-legales.php et
+  finaliser page-politique-confidentialite.php.
+- WHATSAPP : le numéro WhatsApp est supposé identique au numéro d'appel
+  (wa.me/33667880636 dans functions.php → MLD_WHATSAPP). Corriger si différent.
+
+MODIFIER LES COORDONNÉES (un seul endroit)
+------------------------------------------
+functions.php, en haut :
+  MLD_PHONE_DISPLAY / MLD_PHONE_TEL / MLD_EMAIL / MLD_WHATSAPP
+
+PERFORMANCE (objectif n°1 : mobile impeccable)
+----------------------------------------------
+Le thème est volontairement léger : 1 feuille de style, zéro JS, polices
+système, barre d'appel collante en bas sur mobile. Après mise en ligne,
+activer un cache (ex. LiteSpeed Cache / plugin d'hébergeur) et compresser les
+images avant de les charger.

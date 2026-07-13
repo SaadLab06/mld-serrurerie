@@ -1,0 +1,251 @@
+- generic [active] [ref=f2e1]:
+  - link "Aller au contenu" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f2e4]:
+    - link "06 67 88 06 36" [ref=f2e5] [cursor=pointer]:
+      - /url: tel:+33667880636
+    - link "contact@mld-serrurerie.fr" [ref=f2e8] [cursor=pointer]:
+      - /url: mailto:contact@mld-serrurerie.fr
+  - banner [ref=f2e12]:
+    - generic [ref=f2e13]:
+      - link "MLD Serrurerie" [ref=f2e14] [cursor=pointer]:
+        - /url: http://localhost:8899/
+      - navigation "Navigation principale" [ref=f2e15]:
+        - list [ref=f2e16]:
+          - listitem [ref=f2e17]:
+            - link "Accueil" [ref=f2e18] [cursor=pointer]:
+              - /url: http://localhost:8899/
+          - listitem [ref=f2e19]:
+            - link "Services" [ref=f2e20] [cursor=pointer]:
+              - /url: http://localhost:8899/services/
+          - listitem [ref=f2e21]:
+            - link "Tarifs" [ref=f2e22] [cursor=pointer]:
+              - /url: http://localhost:8899/tarifs/
+          - listitem [ref=f2e23]:
+            - link "Contact" [ref=f2e24] [cursor=pointer]:
+              - /url: http://localhost:8899/contact/
+      - generic [ref=f2e25]:
+        - link "Demande rapide" [ref=f2e26] [cursor=pointer]:
+          - /url: http://localhost:8899/contact
+        - link "Devis gratuit" [ref=f2e27] [cursor=pointer]:
+          - /url: http://localhost:8899/contact
+        - link "06 67 88 06 36" [ref=f2e28] [cursor=pointer]:
+          - /url: tel:+33667880636
+  - main [ref=f2e31]:
+    - generic [ref=f2e34]:
+      - paragraph [ref=f2e35]: Artisan serrurier diplômé RNCP
+      - 'heading "Serrurier au Kremlin-Bicêtre : dépannage rapide, devis clair" [level=1] [ref=f2e37]'
+      - paragraph [ref=f2e38]: Mobile sur Le Kremlin-Bicêtre et dans un rayon de 20 km. Ouverture de porte claquée, bloquée ou verrouillée, changement de serrure et de cylindre, blindage, volets roulants, vitrage et boîtes aux lettres. Un devis clair avant chaque intervention, jamais de mauvaise surprise.
+      - generic [ref=f2e39]:
+        - link "06 67 88 06 36" [ref=f2e40] [cursor=pointer]:
+          - /url: tel:+33667880636
+        - link "Devis gratuit" [ref=f2e43] [cursor=pointer]:
+          - /url: http://localhost:8899/contact
+      - generic [ref=f2e44]:
+        - generic [ref=f2e45]: Diplômé RNCP
+        - generic [ref=f2e49]: Sur place en < 1h
+        - generic [ref=f2e53]: Devis signé avant travaux
+        - generic [ref=f2e56]: Factures conformes assurance
+    - region "En bref" [ref=f2e61]:
+      - generic [ref=f2e62]:
+        - generic [ref=f2e63]:
+          - generic [ref=f2e64]: "2"
+          - generic [ref=f2e65]: km de rayon d'intervention
+        - generic [ref=f2e66]:
+          - generic [ref=f2e67]: < 1h
+          - generic [ref=f2e68]: sur place en urgence
+        - generic [ref=f2e69]:
+          - generic [ref=f2e70]: 7j/7
+          - generic [ref=f2e71]: de jour comme de nuit
+        - generic [ref=f2e72]:
+          - generic [ref=f2e73]: 12%
+          - generic [ref=f2e74]: devis signé avant travaux
+    - generic [ref=f2e76]:
+      - generic [ref=f2e77]:
+        - paragraph [ref=f2e78]: Mes prestations
+        - heading "Mes prestations globales en serrurerie" [level=2] [ref=f2e79]
+        - paragraph [ref=f2e80]: Je mets mon expertise technique au service de votre sécurité. Du dépannage d'urgence à la sécurisation en passant par le vitrage et les contrôles d'accès, découvrez mes prestations sur mesure pour particuliers et professionnels.
+      - generic [ref=f2e81]:
+        - article [ref=f2e82]:
+          - heading "Ouverture de porte" [level=3] [ref=f2e87]
+          - paragraph [ref=f2e88]: "Porte claquée, bloquée ou verrouillée : intervention rapide, sans dégât quand c'est possible."
+        - article [ref=f2e89]:
+          - heading "Ouverture de porte blindée" [level=3] [ref=f2e93]
+          - paragraph [ref=f2e94]: Ouverture technique de porte blindée, dans le respect de votre installation.
+        - article [ref=f2e95]:
+          - heading "Ouverture de serrure blindée" [level=3] [ref=f2e100]
+          - paragraph [ref=f2e101]: Déblocage de serrure haute sécurité par un artisan certifié.
+        - article [ref=f2e102]:
+          - heading "Blindage de porte" [level=3] [ref=f2e107]
+          - paragraph [ref=f2e108]: Renforcez la sécurité de votre logement avec un blindage adapté.
+        - article [ref=f2e109]:
+          - heading "Dépannage serrurerie" [level=3] [ref=f2e113]
+          - paragraph [ref=f2e114]: Intervention d'urgence 7j/7, de jour comme de nuit.
+        - article [ref=f2e115]:
+          - heading "Changement de serrure" [level=3] [ref=f2e120]
+          - paragraph [ref=f2e121]: Remplacement de serrure ou de cylindre avec du matériel certifié.
+    - generic [ref=f2e123]:
+      - heading "Des interventions précises, du courrier au contrôle d'accès" [level=2] [ref=f2e125]
+      - generic [ref=f2e126]:
+        - article [ref=f2e127]:
+          - heading "Ouverture de boîte aux lettres" [level=3] [ref=f2e134]
+          - list [ref=f2e135]:
+            - listitem [ref=f2e136]:
+              - strong [ref=f2e139]: "Réactivité maximale :"
+              - text: Une intervention sur site en moins d'une heure au Kremlin-Bicêtre et dans le Val-de-Marne pour récupérer l'accès à votre courrier.
+            - listitem [ref=f2e140]:
+              - strong [ref=f2e143]: "Techniques non destructives :"
+              - text: Ouverture fine de votre boîte aux lettres bloquée ou dont la clé est perdue, sans abîmer la serrure existante.
+            - listitem [ref=f2e144]:
+              - strong [ref=f2e147]: "Équipements professionnels adaptés :"
+              - text: Utilisation d'outils spécifiques permettant de débloquer rapidement tous les types de serrures de boîtes aux lettres, individuelles ou collectives.
+            - listitem [ref=f2e148]:
+              - strong [ref=f2e151]: "Transparence tarifaire totale :"
+              - text: Établissement d'un devis clair et détaillé validé avec vous au début de notre intervention.
+        - article [ref=f2e152]:
+          - heading "Dépannages et interventions sur volets roulants" [level=3] [ref=f2e157]
+          - list [ref=f2e158]:
+            - listitem [ref=f2e159]:
+              - strong [ref=f2e162]: "Réactivité maximale :"
+              - text: Une intervention sur site en moins d'une heure au Kremlin-Bicêtre et dans le Val-de-Marne pour résoudre immédiatement votre volet bloqué.
+            - listitem [ref=f2e163]:
+              - strong [ref=f2e166]: "Diagnostic précis et fiable :"
+              - text: Identification rapide de l'origine de la panne (moteur, sangle, cordon, tambour, coulisses) pour vous proposer la solution la plus adaptée.
+            - listitem [ref=f2e167]:
+              - strong [ref=f2e170]: "Interventions manuelles et électriques :"
+              - text: Prise en charge de tous types de volets roulants, qu'ils soient à manivelle, à sangle ou motorisés (filaire ou radio).
+            - listitem [ref=f2e171]:
+              - strong [ref=f2e174]: "Transparence tarifaire totale :"
+              - text: Établissement d'un devis clair et détaillé validé avec vous avant le début de notre intervention.
+        - article [ref=f2e175]:
+          - heading "Dépannages et interventions sur du vitrage" [level=3] [ref=f2e180]
+          - list [ref=f2e181]:
+            - listitem [ref=f2e182]:
+              - strong [ref=f2e185]: "Réactivité maximale :"
+              - text: Une intervention sur site en moins d'une heure au Kremlin-Bicêtre et dans le Val-de-Marne pour sécuriser rapidement votre logement.
+            - listitem [ref=f2e186]:
+              - strong [ref=f2e189]: "Sécurisation et bâchage immédiat :"
+              - text: Mise en sécurité et bâchage de la surface vitrée dès notre arrivée, en attendant le remplacement définitif.
+            - listitem [ref=f2e190]:
+              - strong [ref=f2e193]: "Remplacement adapté :"
+              - text: Pose de vitrage adapté à vos besoins, y compris feuilleté anti-effraction selon la fenêtre concernée.
+            - listitem [ref=f2e194]:
+              - strong [ref=f2e197]: "Transparence tarifaire totale :"
+              - text: Établissement d'un devis clair et détaillé validé avec vous avant le début de notre intervention.
+        - article [ref=f2e198]:
+          - heading "Dépannages et interventions pour le contrôle d'accès" [level=3] [ref=f2e206]
+          - list [ref=f2e207]:
+            - listitem [ref=f2e208]:
+              - strong [ref=f2e211]: "Installation sur-mesure :"
+              - text: Digicode, interphone, badge Vigik ou lecteur de badge adapté à votre porte et votre bâti.
+            - listitem [ref=f2e212]:
+              - strong [ref=f2e215]: "Serrures connectées :"
+              - text: Pose et paramétrage de serrures à code ou à badge, avec gestion des accès simplifiée.
+            - listitem [ref=f2e216]:
+              - strong [ref=f2e219]: "Gâches électriques :"
+              - text: Remplacement ou installation en lien avec un interphone ou une centrale existante.
+            - listitem [ref=f2e220]:
+              - strong [ref=f2e223]: "Transparence tarifaire totale :"
+              - text: Devis clair et détaillé validé avec vous avant le début de l'intervention.
+    - generic [ref=f2e226]:
+      - img "Artisan serrurier au travail" [ref=f2e228]
+      - generic [ref=f2e229]:
+        - paragraph [ref=f2e230]: Pourquoi me choisir
+        - heading "Un artisan de confiance, jour comme nuit" [level=2] [ref=f2e231]
+        - paragraph [ref=f2e232]: Artisan diplômé RNCP (reconnu par l'État), je place la réactivité, l'honnêteté et le professionnalisme au cœur de mes interventions. Je sélectionne des équipements certifiés pour offrir à chaque client une tranquillité d'esprit totale et durable.
+        - list [ref=f2e233]:
+          - listitem [ref=f2e234]:
+            - generic [ref=f2e238]: "Rapidité : sur place en moins d'une heure, 7j/7."
+          - listitem [ref=f2e239]:
+            - generic [ref=f2e242]: "Transparence : un devis signé avant le début des travaux."
+          - listitem [ref=f2e243]:
+            - generic [ref=f2e247]: "Crédibilité : diplômé RNCP, factures conformes pour l'assurance."
+    - generic [ref=f2e249]:
+      - generic [ref=f2e250]:
+        - heading "Ma méthode d'intervention en 4 étapes" [level=2] [ref=f2e251]
+        - paragraph [ref=f2e252]: Parce qu'une situation d'urgence est toujours stressante, j'ai optimisé mon processus de travail. De votre appel initial jusqu'à la fin des travaux, chaque étape est validée pour vous assurer un dépannage sans aucune surprise.
+      - generic [ref=f2e253]:
+        - generic [ref=f2e254]:
+          - generic [ref=f2e255]: "1"
+          - heading "Votre appel" [level=3] [ref=f2e256]
+          - paragraph [ref=f2e257]: Vous me contactez par téléphone pour m'expliquer votre urgence.
+        - generic [ref=f2e258]:
+          - generic [ref=f2e259]: "2"
+          - heading "Estimation et devis" [level=3] [ref=f2e260]
+          - paragraph [ref=f2e261]: J'analyse la situation et je vous propose un devis transparent.
+        - generic [ref=f2e262]:
+          - generic [ref=f2e263]: "3"
+          - heading "Intervention" [level=3] [ref=f2e264]
+          - paragraph [ref=f2e265]: J'interviens sur place avec mon matériel.
+        - generic [ref=f2e266]:
+          - generic [ref=f2e267]: "4"
+          - heading "Vérification" [level=3] [ref=f2e268]
+          - paragraph [ref=f2e269]: Je vérifie les travaux avec vous et je nettoie la zone d'intervention.
+    - generic [ref=f2e272]:
+      - heading "Prêt à sécuriser et à moderniser vos installations ?" [level=2] [ref=f2e273]
+      - paragraph [ref=f2e274]: Confiez-moi vos idées ou vos urgences. Je maîtrise la suite.
+      - generic [ref=f2e275]:
+        - link "06 67 88 06 36" [ref=f2e276] [cursor=pointer]:
+          - /url: tel:+33667880636
+        - link "Devis gratuit" [ref=f2e279] [cursor=pointer]:
+          - /url: http://localhost:8899/contact
+    - generic [ref=f2e281]:
+      - heading "Questions fréquentes" [level=2] [ref=f2e283]
+      - generic [ref=f2e284]:
+        - group [ref=f2e285]:
+          - generic "Intervenez-vous en urgence, la nuit et le week-end ? +" [ref=f2e286] [cursor=pointer]
+        - group [ref=f2e287]:
+          - generic "Vais-je avoir un devis avant l'intervention ? +" [ref=f2e288] [cursor=pointer]
+        - group [ref=f2e289]:
+          - generic "Vos factures sont-elles prises en charge par l'assurance ? +" [ref=f2e290] [cursor=pointer]
+  - contentinfo [ref=f2e291]:
+    - generic [ref=f2e292]:
+      - generic [ref=f2e293]:
+        - generic [ref=f2e294]:
+          - paragraph [ref=f2e295]: L'exigence de votre sécurité
+          - link "Devis gratuit" [ref=f2e296] [cursor=pointer]:
+            - /url: http://localhost:8899/contact
+          - navigation "Navigation pied de page" [ref=f2e297]:
+            - list [ref=f2e298]:
+              - listitem [ref=f2e299]:
+                - link "Accueil" [ref=f2e300] [cursor=pointer]:
+                  - /url: http://localhost:8899/
+              - listitem [ref=f2e301]:
+                - link "Services" [ref=f2e302] [cursor=pointer]:
+                  - /url: http://localhost:8899/services
+              - listitem [ref=f2e303]:
+                - link "Tarifs" [ref=f2e304] [cursor=pointer]:
+                  - /url: http://localhost:8899/tarifs
+              - listitem [ref=f2e305]:
+                - link "Contact" [ref=f2e306] [cursor=pointer]:
+                  - /url: http://localhost:8899/contact
+        - generic [ref=f2e307]:
+          - heading "Services" [level=4] [ref=f2e308]
+          - list [ref=f2e309]:
+            - listitem [ref=f2e310]: Ouverture de porte
+            - listitem [ref=f2e311]: Ouverture de porte blindée
+            - listitem [ref=f2e312]: Ouverture de serrure blindée
+            - listitem [ref=f2e313]: Blindage de porte
+            - listitem [ref=f2e314]: Dépannage serrurerie
+            - listitem [ref=f2e315]: Changement de serrure
+            - listitem [ref=f2e316]: Ouverture de boîte aux lettres
+            - listitem [ref=f2e317]: Dépannages et interventions sur volets roulants
+            - listitem [ref=f2e318]: Dépannages et interventions sur du vitrage
+            - listitem [ref=f2e319]: Dépannages et interventions pour le contrôle d'accès
+        - generic [ref=f2e320]:
+          - heading "Contact" [level=4] [ref=f2e321]
+          - list [ref=f2e322]:
+            - listitem [ref=f2e323]:
+              - link "contact@mld-serrurerie.fr" [ref=f2e327] [cursor=pointer]:
+                - /url: mailto:contact@mld-serrurerie.fr
+            - listitem [ref=f2e328]:
+              - link "06 67 88 06 36" [ref=f2e331] [cursor=pointer]:
+                - /url: tel:+33667880636
+            - listitem [ref=f2e332]: Le Kremlin-Bicêtre (94) et alentours, rayon 20 km
+      - generic [ref=f2e336]:
+        - text: "@MLD SERRURERIE – Tous droits réservés."
+        - link "Politique de confidentialité" [ref=f2e337] [cursor=pointer]:
+          - /url: http://localhost:8899/politique-confidentialite
+        - text: ·
+        - link "Mentions légales" [ref=f2e338] [cursor=pointer]:
+          - /url: http://localhost:8899/mentions-legales
