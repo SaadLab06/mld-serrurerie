@@ -21,18 +21,43 @@ add_action( 'after_setup_theme', function () {
 
 /** Assets */
 add_action( 'wp_enqueue_scripts', function () {
-	// Fonts: match the reference site (Open Sans body) + Poppins headings.
-	// ponytail: Google Fonts w/ display=swap + preconnect. Self-host woff2 later if LCP demands it.
-	wp_enqueue_style( 'mld-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap', array(), null );
-	wp_enqueue_style( 'mld-style', get_stylesheet_uri(), array( 'mld-fonts' ), '1.4.0' );
-	// Tiny vanilla JS: scroll-reveal + image fade-in + stat count-up. Loads in footer (deferred).
-	wp_enqueue_script( 'mld-js', get_template_directory_uri() . '/assets/mld.js', array(), '1.4.0', true );
+	wp_enqueue_style( 'mld-style', get_stylesheet_uri(), array(), '1.24.0' );
+	// Tiny vanilla JS: scroll-reveal + image fade-in + stat count-up + header/progress/parallax + mobile menu. Loads in footer (deferred).
+	wp_enqueue_script( 'mld-js', get_template_directory_uri() . '/assets/mld.js', array(), '1.24.0', true );
 } );
 
-/** Preconnect to the font CDN (small LCP win). */
+/**
+ * jQuery is enqueued by core/plugins but nothing in the theme uses it (mld.js is vanilla).
+ * Dropping it for visitors removes ~36 KiB of render-blocking JS (~2.1 s on slow 4G).
+ * Kept for logged-in users so wp-admin bar and plugin screens stay safe.
+ */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( is_user_logged_in() ) return;
+	wp_dequeue_script( 'jquery' );
+	wp_deregister_script( 'jquery' );
+}, 100 );
+
+/** Self-hosted fonts: kills the Fontshare/Google CDN dependency chain (was 2.1 s critical path). */
 add_action( 'wp_head', function () {
-	echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
-	echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+	$f = get_template_directory_uri() . '/assets/fonts';
+	// Preload the two fonts the first paint needs (hero h1 = Switzer 700, body/LCP = Open Sans).
+	// Fonts always fetch in anonymous CORS mode, so crossorigin is required even same-origin.
+	echo '<link rel="preload" as="font" type="font/woff2" href="' . esc_url( $f . '/switzer-700.woff2' ) . '" crossorigin>' . "\n";
+	echo '<link rel="preload" as="font" type="font/woff2" href="' . esc_url( $f . '/opensans-variable.woff2' ) . '" crossorigin>' . "\n";
+	// Inline @font-face with absolute URLs so LWS Optimize's CSS combining can't break the paths.
+	$faces = '';
+	foreach ( array( 500, 600, 700, 800 ) as $w ) {
+		$faces .= "@font-face{font-family:'Switzer';src:url({$f}/switzer-{$w}.woff2) format('woff2');font-weight:{$w};font-style:normal;font-display:swap}";
+	}
+	$faces .= "@font-face{font-family:'Open Sans';src:url({$f}/opensans-variable.woff2) format('woff2');font-weight:300 800;font-style:normal;font-display:swap}";
+	echo '<style>' . $faces . '</style>' . "\n";
+	echo '<link rel="icon" href="' . esc_url( get_template_directory_uri() . '/assets/img/favicon.svg' ) . '" type="image/svg+xml">' . "\n";
+	echo '<link rel="icon" href="' . esc_url( get_template_directory_uri() . '/assets/img/favicon.png' ) . '" sizes="180x180" type="image/png">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( get_template_directory_uri() . '/assets/img/favicon.png' ) . '">' . "\n";
+	// LCP: the hero is a CSS background on Accueil/Tarifs/Contact — preload it so it doesn't wait for the stylesheet.
+	if ( is_front_page() || is_page( array( 'tarifs', 'contact' ) ) ) {
+		echo '<link rel="preload" as="image" href="' . esc_url( get_template_directory_uri() . '/assets/img/hero.jpg' ) . '" fetchpriority="high">' . "\n";
+	}
 }, 1 );
 
 /**
@@ -72,9 +97,10 @@ function mld_icon( $name, $size = 24 ) {
  * Brand logo: the client's real MLD Serrurerie logo (from mld-serrurerie.fr).
  */
 function mld_logo() {
-	$src = get_template_directory_uri() . '/assets/img/logo.png';
+	// ponytail: 342px WebP (5 KiB) instead of the 632px source PNG (106 KiB); displayed at ≤54px tall.
+	$src = get_template_directory_uri() . '/assets/img/logo.webp';
 	return '<a class="logo" href="' . esc_url( home_url( '/' ) ) . '" aria-label="MLD Serrurerie, accueil">'
-		. '<img class="logo-img" src="' . esc_url( $src ) . '" alt="MLD Serrurerie" width="632" height="259" decoding="async"></a>';
+		. '<img class="logo-img" src="' . esc_url( $src ) . '" alt="MLD Serrurerie" width="342" height="140" decoding="async"></a>';
 }
 
 /** Helper: primary nav, with a hard-coded fallback so the site is never blank. */
@@ -164,3 +190,149 @@ add_action( 'after_switch_theme', function () {
 		flush_rewrite_rules();
 	}
 } );
+
+/* ═══════════════ SEO & performance (audit 2026-07) ═══════════════ */
+
+/**
+ * Force the French locale on the front end. The WP install is set to en_US,
+ * which leaked lang="en-US" + og:locale=en_US on native WP pages.
+ * ponytail: also switch Réglages > Général > Langue to Français for translated core strings.
+ */
+add_filter( 'locale', function ( $locale ) {
+	return is_admin() ? $locale : 'fr_FR';
+} );
+
+/** Default SEO titles for the 4 commercial pages. A manual Yoast title set in wp-admin wins. */
+add_filter( 'wpseo_title', function ( $title ) {
+	$map = array(
+		'accueil'  => 'Serrurier Le Kremlin-Bicêtre (94) – Urgence 24h/24 | MLD',
+		'services' => 'Services de serrurerie au Kremlin-Bicêtre | MLD Serrurerie',
+		'tarifs'   => 'Tarifs serrurier : ouverture de porte dès 90 € | MLD',
+		'contact'  => 'Contacter un serrurier au Kremlin-Bicêtre – 06 67 88 06 36',
+	);
+	if ( is_front_page() && ! is_home() ) {
+		$slug = 'accueil';
+	} elseif ( is_page() ) {
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+	} else {
+		return $title;
+	}
+	if ( empty( $map[ $slug ] ) ) return $title;
+	if ( get_post_meta( get_queried_object_id(), '_yoast_wpseo_title', true ) ) return $title;
+	return $map[ $slug ];
+} );
+
+/** Default meta descriptions (only when Yoast has none — a manual value always wins). */
+add_filter( 'wpseo_metadesc', function ( $desc ) {
+	if ( $desc ) return $desc;
+	$map = array(
+		'accueil'  => "Serrurier diplômé RNCP au Kremlin-Bicêtre : ouverture de porte, changement de serrure, blindage. Sur place en moins d'1 h, devis gratuit signé avant travaux.",
+		'services' => "Ouverture de porte, serrure blindée, blindage, volets roulants, vitrage et contrôle d'accès. Interventions 7j/7 au Kremlin-Bicêtre et dans un rayon de 20 km.",
+		'tarifs'   => "Prix transparents : ouverture de porte claquée dès 90 €, serrure blindée dès 190 €, changement de serrure dès 95 €. Devis gratuit signé avant toute intervention.",
+		'contact'  => "Besoin d'un serrurier en urgence au Kremlin-Bicêtre ? Appelez le 06 67 88 06 36 (24h/24, 7j/7) ou envoyez votre demande de devis gratuit via notre formulaire.",
+	);
+	if ( is_front_page() && ! is_home() ) {
+		$slug = 'accueil';
+	} elseif ( is_page() ) {
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+	} else {
+		return $desc;
+	}
+	return isset( $map[ $slug ] ) ? $map[ $slug ] : $desc;
+} );
+
+/** Noindex the WP sample content and thin archives (Yoast drops noindexed URLs from the sitemap too). */
+add_filter( 'wpseo_robots', function ( $robots ) {
+	$junk_slugs = array( 'bonjour-tout-le-monde', 'page-d-exemple' );
+	if (
+		is_author() || is_date() || is_category( 'non-classe' )
+		|| ( is_singular() && in_array( get_post_field( 'post_name', get_queried_object_id() ), $junk_slugs, true ) )
+	) {
+		return 'noindex, follow';
+	}
+	return $robots;
+} );
+
+/** Drop the author + category sitemaps (single-author brochure site, no real blog yet). */
+add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
+add_filter( 'wpseo_sitemap_exclude_taxonomy', function ( $excluded, $tax ) {
+	return 'category' === $tax ? true : $excluded;
+}, 10, 2 );
+
+/** Breadcrumb schema says "Home" — rename to Accueil. */
+add_filter( 'wpseo_breadcrumb_links', function ( $links ) {
+	if ( ! empty( $links[0]['text'] ) && 'Home' === $links[0]['text'] ) {
+		$links[0]['text'] = 'Accueil';
+	}
+	return $links;
+} );
+
+/** Default Open Graph image (no page had any og:image). */
+add_filter( 'wpseo_add_opengraph_images', function ( $images ) {
+	$images->add_image_by_url( get_template_directory_uri() . '/assets/img/hero.jpg' );
+	return $images;
+} );
+
+/** LocalBusiness (Locksmith) + FAQPage structured data on the front page. */
+add_action( 'wp_head', function () {
+	if ( ! is_front_page() ) return;
+
+	$biz = array(
+		'@context'  => 'https://schema.org',
+		'@type'     => 'Locksmith',
+		'@id'       => home_url( '/#business' ),
+		'name'      => 'MLD Serrurerie',
+		'url'       => home_url( '/' ),
+		'image'     => get_template_directory_uri() . '/assets/img/hero.jpg',
+		'logo'      => get_template_directory_uri() . '/assets/img/logo.png',
+		'telephone' => MLD_PHONE_TEL,
+		'email'     => MLD_EMAIL,
+		'priceRange' => '€€',
+		'address'   => array(
+			'@type'           => 'PostalAddress',
+			'addressLocality' => 'Le Kremlin-Bicêtre',
+			'postalCode'      => '94270',
+			'addressRegion'   => 'Val-de-Marne',
+			'addressCountry'  => 'FR',
+		),
+		'geo'       => array( '@type' => 'GeoCoordinates', 'latitude' => 48.8100, 'longitude' => 2.3628 ),
+		'areaServed' => array( 'Le Kremlin-Bicêtre', 'Val-de-Marne (94)', 'Hauts-de-Seine (92)', 'Seine-Saint-Denis (93)', 'Paris (75)', 'Essonne (91)', "Val-d'Oise (95)" ),
+		'openingHoursSpecification' => array(
+			array(
+				'@type'     => 'OpeningHoursSpecification',
+				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
+				'opens'     => '00:00',
+				'closes'    => '23:59',
+			),
+		),
+		'sameAs'    => array( MLD_WHATSAPP ),
+	);
+
+	// Mirrors the visible FAQ accordion on the front page — keep both in sync.
+	$faq = array(
+		'@context'   => 'https://schema.org',
+		'@type'      => 'FAQPage',
+		'mainEntity' => array(
+			array( '@type' => 'Question', 'name' => "Quel est le délai d'intervention pour un dépannage en urgence ?", 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => "Grâce à notre intervention en moto, nous garantissons une arrivée en moins de 20 minutes sur le Kremlin-Bicêtre et ses alentours. L'agilité des deux-roues nous permet d'éviter les bouchons et d'intervenir plus rapidement qu'une camionnette classique." ) ),
+			array( '@type' => 'Question', 'name' => 'Combien coûte une ouverture de porte claquée ?', 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => "Chez MLD Serrurerie, la transparence est totale. Nos forfaits d'ouverture de porte claquée commencent à 90 € et incluent systématiquement le déplacement et la première heure de main-d'œuvre. Un devis gratuit est annoncé avant chaque intervention et signé obligatoirement par le client avant commencement des travaux." ) ),
+			array( '@type' => 'Question', 'name' => "Est-il possible d'ouvrir une porte sans casser la serrure ?", 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => "Oui, nous privilégions toujours les méthodes non-destructives comme la technique de la radio ou le crochetage de précision. Notre objectif est de préserver votre serrure existante pour limiter vos frais." ) ),
+			array( '@type' => 'Question', 'name' => 'Proposez-vous le remplacement de serrure après un vol de clés ?', 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => "Absolument. Nous disposons d'un stock de cylindres haute sécurité certifiés A2P pour sécuriser immédiatement votre domicile après une perte ou un vol de clés." ) ),
+			array( '@type' => 'Question', 'name' => "Quels sont vos horaires d'intervention ?", 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => "Nous sommes disponibles 24h/24 et 7j/7, y compris les jours fériés et les week-ends, pour toute urgence en serrurerie sur le secteur du 94, 92, 93, 75, 91, 95." ) ),
+		),
+	);
+
+	echo '<script type="application/ld+json">' . wp_json_encode( $biz, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	echo '<script type="application/ld+json">' . wp_json_encode( $faq, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+}, 5 );
+
+/** Security headers (none were sent). */
+add_action( 'send_headers', function () {
+	header( 'Strict-Transport-Security: max-age=15552000' );
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'X-Frame-Options: SAMEORIGIN' );
+	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
+} );
+
+/** Hide the WordPress version (meta generator leaked "WordPress 7.0.1"). */
+remove_action( 'wp_head', 'wp_generator' );

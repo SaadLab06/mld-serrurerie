@@ -9,6 +9,61 @@
     else img.addEventListener('load', function () { img.classList.add('is-loaded'); }, { once: true });
   });
 
+  // 1b) Header shrink, scroll progress, back-to-top: one scroll listener, rAF-throttled.
+  var header = document.querySelector('.site-header');
+  var progress = document.querySelector('.scroll-progress');
+  var toTop = document.querySelector('.back-to-top');
+  var hero = document.querySelector('.hero--tall, .hero');
+  var ticking = false;
+  // Cache hero height (re-measured on resize) so the scroll frame never reads layout
+  // after writing styles — interleaved read/write forced a reflow every frame.
+  var heroH = 0;
+  function measure() { heroH = hero ? hero.offsetHeight : 0; }
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  function onScrollFrame() {
+    ticking = false;
+    // All layout reads first…
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var doc = document.documentElement;
+    var max = progress ? doc.scrollHeight - doc.clientHeight : 0;
+    // …then all writes.
+    if (header) header.classList.toggle('is-scrolled', y > 8);
+    if (toTop) toTop.classList.toggle('is-visible', y > 600);
+    if (progress) progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+    if (hero && !reduce && y < heroH) {
+      hero.style.backgroundPositionY = (50 + y * 0.04) + '%';
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScrollFrame); }
+  }, { passive: true });
+  onScrollFrame();
+  if (toTop) toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  // 1c) Mobile menu (burger). Class on the header drives the CSS grid collapse.
+  var navToggle = document.querySelector('.nav-toggle');
+  if (navToggle && header) {
+    var setMenu = function (open) {
+      header.classList.toggle('menu-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    navToggle.addEventListener('click', function () {
+      setMenu(!header.classList.contains('menu-open'));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('menu-open')) { setMenu(false); navToggle.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (header.classList.contains('menu-open') && !header.contains(e.target)) setMenu(false);
+    });
+    header.querySelectorAll('.header-panel a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+  }
+
   // Reduced motion: reveal everything immediately, skip count-up animation.
   if (reduce || !('IntersectionObserver' in window)) {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
@@ -23,6 +78,12 @@
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // 2b) Timeline steps fill navy once they cross the viewport centre (reverses on scroll-up).
+  var sio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.target.classList.toggle('is-active', e.isIntersecting); });
+  }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
+  document.querySelectorAll('.step').forEach(function (el) { sio.observe(el); });
 
   // 3) Count-up for the trust stats when they enter view.
   var cio = new IntersectionObserver(function (entries) {

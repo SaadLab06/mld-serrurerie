@@ -11,7 +11,7 @@ $blocks = array(
 		'title' => 'Ouverture de porte',
 		'icon'  => 'key',
 		'items' => array(
-			array( 'Réactivité maximale', "Une intervention sur site en moins de 20 minutes à moto au Kremlin-Bicêtre pour résoudre immédiatement votre situation de blocage." ),
+			array( 'Réactivité maximale', "Une intervention sur site en moins d'une heure au Kremlin-Bicêtre pour résoudre immédiatement votre situation de blocage." ),
 			array( 'Techniques non destructives', "Ouverture fine de vos portes claquées ou verrouillées afin de préserver l'intégrité de votre matériel actuel." ),
 			array( 'Équipements professionnels adaptés', "Utilisation d'outils spécifiques permettant de débloquer rapidement tous les types de cylindres, même les plus complexes." ),
 			array( 'Transparence tarifaire totale', "Établissement d'un devis clair et détaillé validé avec vous avant le début de notre intervention." ),
@@ -21,7 +21,7 @@ $blocks = array(
 		'title' => 'Ouverture de porte blindée',
 		'icon'  => 'door',
 		'items' => array(
-			array( 'Réactivité maximale', "Une intervention sur site en moins de 20 minutes à moto au Kremlin-Bicêtre pour débloquer votre accès de haute sécurité sans attente." ),
+			array( 'Réactivité maximale', "Une intervention sur site en moins d'une heure au Kremlin-Bicêtre pour débloquer votre accès de haute sécurité sans attente." ),
 			array( 'Maîtrise technique avancée', "Application de méthodes d'ouverture fines (crochetage, décodage) pour contourner les systèmes de protection complexes." ),
 			array( 'Préservation de la structure', "Préservation totale de votre bloc-porte et de votre blindage d'origine grâce à un savoir-faire hautement qualifié." ),
 			array( 'Transparence tarifaire totale', "Établissement d'un devis clair et détaillé validé avec vous avant le début de notre intervention." ),
@@ -31,7 +31,7 @@ $blocks = array(
 		'title' => 'Ouverture de serrure blindée',
 		'icon'  => 'lock',
 		'items' => array(
-			array( 'Réactivité maximale', "Une intervention sur site en moins de 20 minutes à moto au Kremlin-Bicêtre pour débloquer vos mécanismes de verrouillage les plus sécurisés." ),
+			array( 'Réactivité maximale', "Une intervention sur site en moins d'une heure au Kremlin-Bicêtre pour débloquer vos mécanismes de verrouillage les plus sécurisés." ),
 			array( 'Expertise certifiée A2P', "Maîtrise parfaite des serrures de haute sécurité et certifiées pour déjouer les systèmes anti-effraction complexes." ),
 			array( 'Techniques de précision', "Utilisation de méthodes d'ouverture fines et ciblées afin de limiter au maximum le remplacement des pièces internes." ),
 			array( 'Transparence tarifaire totale', "Établissement d'un devis clair et détaillé validé avec vous avant le début de notre intervention." ),
@@ -51,7 +51,7 @@ $blocks = array(
 		'title' => 'Dépannage serrurerie',
 		'icon'  => 'wrench',
 		'items' => array(
-			array( 'Réactivité maximale', "Une intervention sur site en moins de 20 minutes à moto au Kremlin-Bicêtre pour résoudre rapidement vos problèmes de clés cassées ou de mécanismes bloqués." ),
+			array( 'Réactivité maximale', "Une intervention sur site en moins d'une heure au Kremlin-Bicêtre pour résoudre rapidement vos problèmes de clés cassées ou de mécanismes bloqués." ),
 			array( 'Diagnostic technique précis', "Analyse immédiate du dysfonctionnement afin de proposer la solution de réparation la plus adaptée et la moins coûteuse." ),
 			array( 'Matériel professionnel disponible', "Utilisation d'équipements de pointe permettant de réparer efficacement vos systèmes de fermeture dès notre premier passage." ),
 			array( 'Transparence tarifaire totale', "Établissement d'un devis clair et détaillé validé avec vous avant le début de notre intervention." ),
@@ -73,14 +73,19 @@ $blocks = array(
 	<?php foreach ( $blocks as $n => $b ) : ?>
 		<article class="service-detail reveal" style="--i:<?php echo (int) ( $n % 2 ); ?>">
 			<div class="service-detail__head">
-				<span class="sd-icon"><?php echo mld_icon( $b['icon'] ); ?></span>
+				<span class="sd-icon"><?php echo mld_icon( $b['icon'], 56 ); ?></span>
 				<h3><?php echo esc_html( $b['title'] ); ?></h3>
 			</div>
-			<ul>
-				<?php foreach ( $b['items'] as $it ) : ?>
-					<li><?php echo mld_icon( 'check' ); ?><strong><?php echo esc_html( $it[0] ); ?> :</strong> <?php echo esc_html( $it[1] ); ?></li>
-				<?php endforeach; ?>
-			</ul>
+			<div class="service-detail__body">
+				<ul>
+					<?php foreach ( $b['items'] as $it ) : ?>
+						<li><strong><?php echo esc_html( $it[0] ); ?> :</strong> <?php echo esc_html( $it[1] ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+				<div class="service-detail__cta">
+					<a class="btn btn--ghost btn--caps" href="<?php echo esc_url( home_url( '/contact' ) ); ?>">En savoir plus <?php echo mld_icon( 'arrow' ); ?></a>
+				</div>
+			</div>
 		</article>
 	<?php endforeach; ?>
 </div>
