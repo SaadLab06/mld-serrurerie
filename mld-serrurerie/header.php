@@ -12,13 +12,15 @@
 <a class="skip-link" href="#main">Aller au contenu</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 
-<div class="site-topbar">
-	<div class="wrap">
-		<a href="tel:<?php echo esc_attr( MLD_PHONE_TEL ); ?>"><?php echo mld_icon( 'phone' ); ?> <?php echo esc_html( MLD_PHONE_DISPLAY ); ?></a>
-		<a href="mailto:<?php echo esc_attr( MLD_EMAIL ); ?>"><?php echo mld_icon( 'mail' ); ?> <?php echo esc_html( MLD_EMAIL ); ?></a>
-	</div>
-</div>
-
+<?php
+/**
+ * Chrome collant : la navigation ET l'etagere de preuve sociale restent en haut
+ * au defilement. C'est l'englobant qui porte le position:sticky, pas chacun des
+ * deux : sinon il faudrait caler un `top` sur la hauteur de l'en-tete, qui change
+ * entre mobile et desktop et se retracte encore une fois defile.
+ */
+?>
+<div class="site-chrome">
 <header class="site-header">
 	<div class="wrap">
 		<?php echo mld_logo(); ?>
@@ -37,11 +39,37 @@
 					<?php mld_nav(); ?>
 				</nav>
 				<div class="header-cta">
-					<a class="btn btn--primary" href="<?php echo esc_url( home_url( '/contact' ) ); ?>">Devis gratuit</a>
+					<a class="btn btn--primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" data-devis-open>Devis gratuit</a>
 				</div>
 			</div>
 		</div>
 	</div>
 </header>
+
+<?php
+/**
+ * Etagere de preuve sociale, juste sous la navigation : le badge Avis Google.
+ *
+ * Absente des pages dont le hero porte deja son propre badge : l'accueil (demande
+ * client), puis Services, Tarifs et Contact depuis que leurs heros ont ete refaits avec
+ * la note (cahier client 2.2 / 3.1 / 4.1). La note n'a pas besoin d'etre affichee deux
+ * fois de suite. Presente sur les autres pages (mentions legales, confidentialite).
+ *
+ * Elle fait partie du chrome collant : la note reste donc visible pendant tout le
+ * defilement de ces pages. Les reseaux sociaux, eux, vivent maintenant dans le
+ * pied de page.
+ *
+ * ponytail: pas de balisage AggregateRating ici non plus, meme raison que dans
+ * template-parts/google-reviews.php : Google ignore les avis auto-publies et
+ * sanctionne leur balisage.
+ */
+if ( ! is_front_page() && ! is_page( array( 'services', 'tarifs', 'contact' ) ) && mld_google_url() ) : ?>
+<div class="rating-bar">
+	<div class="wrap">
+		<?php echo mld_rating_badge(); ?>
+	</div>
+</div>
+<?php endif; ?>
+</div><!-- /.site-chrome -->
 
 <main id="main">

@@ -75,3 +75,6 @@ excalidraw.log
 .vscode/
 .obsidian/
 .claude/settings.local.json
+
+# apercu HTML genere par build-preview.php (non versionne)
+preview/

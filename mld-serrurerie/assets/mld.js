@@ -38,6 +38,17 @@
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScrollFrame); }
   }, { passive: true });
+
+  // 1c) L'etagere de preuve s'efface une fois le premier bloc de la page depasse
+  // (elle a fait son travail) et revient en remontant. Seule la nav reste collee.
+  // top < 0 distingue « sorti par le haut » de « pas encore atteint ».
+  var firstBlock = document.querySelector('main > *:first-child');
+  if (firstBlock && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      document.body.classList.toggle('is-past-first', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }, { rootMargin: '-100px 0px 0px 0px' }).observe(firstBlock);
+  }
   onScrollFrame();
   if (toTop) toTop.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
@@ -61,6 +72,35 @@
     });
     header.querySelectorAll('.header-panel a').forEach(function (a) {
       a.addEventListener('click', function () { setMenu(false); });
+    });
+  }
+
+  // 1d) "Devis en ligne" popup. Progressive enhancement: without JS the buttons
+  // just follow their href to /contact; with JS they open the modal in place.
+  var modal = document.getElementById('devis-modal');
+  if (modal) {
+    var lastFocus = null;
+    var openModal = function (trigger) {
+      lastFocus = trigger || document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      // Premier VRAI champ : ni le nonce cache, ni le pot de miel anti-spam.
+      var first = modal.querySelector('input:not([type="hidden"]):not(.hp-field), select, textarea');
+      if (first) first.focus();
+    };
+    var closeModal = function () {
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (lastFocus) lastFocus.focus();
+    };
+    document.querySelectorAll('[data-devis-open]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) { e.preventDefault(); openModal(btn); });
+    });
+    modal.querySelectorAll('[data-devis-close]').forEach(function (el) {
+      el.addEventListener('click', closeModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
     });
   }
 
