@@ -3,7 +3,7 @@ Theme Name: MLD Serrurerie
 Theme URI: https://mld-serrurerie.fr
 Author: MLD
 Description: Site vitrine pour MLD Serrurerie, artisan serrurier au Kremlin-Bicêtre (94). Mobile-first, thumb-friendly, tap-to-call, animations légères.
-Version: 1.39.2
+Version: 1.40.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: mld
@@ -813,9 +813,17 @@ body.modal-open { overflow: hidden; }
    etait trop haute). C'est bien ce min-height qui commande la hauteur de la photo, pas
    le `1fr` : il l'emporte sur la piste dans les deux dispositions. Comme la taille de
    fond est un POURCENTAGE de la rangee, tout se reduit ensemble et le visage reste au
-   meme endroit (25-51% de la rangee), jamais coupe. */
-.faq-cta__photo { grid-area: 2 / 1; min-height: 240px; margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
-  background-repeat: no-repeat; background-position: right 23%; background-size: auto 135%; }
+   meme endroit (25-51% de la rangee), jamais coupe.
+   1.40.0 -- toujours trop haute (Gautheier, 24/09 : « reduire la hauteur de l'image sans
+   masquer son visage »). A 135% / 23% le quart haut de la rangee etait du noir pur (6% a
+   24,5% de la source, au-dessus du crane) : on ne pouvait pas raccourcir sans rapetisser
+   le sujet. On prend donc partout le cadrage deja valide sur ordinateur, 170% / 49% :
+   tranche visible 20,2% a 79,0%, tete a 24,5% (4,3% d'air), sujet fini a 77%, entier.
+   Rangee 240 -> 190px : 190 x 1,70 = 323px de haut dessine, contre 240 x 1,35 = 324px
+   avant. Le serrurier garde EXACTEMENT sa taille a l'ecran, seul le noir au-dessus part.
+   Au-dela de ~175% la fenetre repasse sous 77% et lui coupe le buste : ne pas zoomer plus. */
+.faq-cta__photo { grid-area: 2 / 1; min-height: 190px; margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
+  background-repeat: no-repeat; background-position: right 49%; background-size: auto 170%; }
 .faq-cta .btn { grid-area: 2 / 1; align-self: end; justify-self: start; }
 .faq-cta h2 { color: #fff; margin: 0 0 .35em; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 .faq-cta p { color: #e4ebf4; margin: 0; max-width: 34ch; }
@@ -844,18 +852,18 @@ body.modal-open { overflow: hidden; }
   .faq-split__aside { grid-column: 1; grid-row: 1 / span 2; }
   .faq-split__intro { grid-column: 2; grid-row: 1; }
   .faq-split__list  { grid-column: 2; grid-row: 2; }
-  /* 18/09 (Gautheier) : « agrandir la photo a l'interieur du cadre ». Sur ordinateur la
-     carte fait 656x520 et la rangee photo n'en prend que 251 : le sujet y etait dessine
-     sur 181px de large, perdu dans le noir. La regle de base n'est PAS touchee -- le
-     telephone garde le cadrage reduit demande le meme jour, et le controle de build lit
-     bien « right 23% / auto 135% » sur .faq-cta__photo. Ici on ne fait que la remplacer
-     pour ce seul palier.
-     Le calage se recalcule avec la taille, il ne se garde pas : la tranche visible
-     commence a p x (1 - 100/Z) et s'etend sur 100/Z. A Z=170 et p=49% on voit 20,2% a
-     79,0% de la source ; la tete commence a 24,5% (4,3% d'air au-dessus) et le sujet
-     s'arrete a 77%, donc il tient en entier. Au-dela de ~175% la fenetre repasse sous
-     77% et lui coupe le buste. */
-  .faq-cta__photo { background-position: right 49%; background-size: auto 170%; }
+  /* (Le cadrage 170% / 49% qui vivait ici pour ce palier est remonte dans la regle de
+     base en 1.40.0 : telephone et ordinateur partagent desormais le meme.) */
+}
+/* 1.40.0 (Gautheier, 24/09) : « sur pc, mettre l'image en sticky pour qu'elle suive au
+   scroll ». La carte colle sous l'en-tete pendant qu'on lit les questions. Elle peut
+   coller parce que sa zone de grille couvre les deux rangees (titre + questions) alors
+   que `align-items: start` la laisse a la hauteur de son contenu : elle a de la course.
+   top 110px = en-tete retracte (~60px) + de l'air. Condition min-height 700px : sur un
+   ecran bas, une carte de 520px collee a 110px deborderait sous la ligne de flottaison
+   et son bouton deviendrait inatteignable. */
+@media (min-width: 960px) and (min-height: 700px) {
+  .faq-split__aside { position: sticky; top: 110px; }
 }
 
 /* ---------- Footer ---------- */

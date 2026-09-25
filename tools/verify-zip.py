@@ -4,7 +4,7 @@ Ce qui a deja rate par le passe : le dossier .omc parti dans la 1.39.0, et des
 fichiers de version discordants. On verifie donc le contenu du ZIP lui-meme, pas
 celui du dossier de travail : c'est le zip qui est installe.
 
-Usage :  python tools/verify-zip.py versions/mld-serrurerie-v1.39.2.zip
+Usage :  python tools/verify-zip.py versions/mld-serrurerie-v1.40.0.zip
 """
 import re
 import subprocess
@@ -50,15 +50,16 @@ with tempfile.TemporaryDirectory() as tmp:
             if r.returncode != 0:
                 ko.append(f'PHP invalide : {n} -> {r.stdout.strip()}')
 
-# 5. les changements de la 1.39.2 sont bien dedans
+# 5. les changements de la 1.39.2 et de la 1.40.0 sont bien dedans
 front = z.read('mld-serrurerie/front-page.php').decode('utf-8')
 attendus = {
     'retour a la ligne carte FAQ': 'urgences.<br>Je maîtrise la suite.' in front,
     'titre FAQ hors de l\'<aside>': front.index('</aside>') < front.index('class="faq-split__intro'),
     'titre FAQ avant les questions': front.index('class="faq-split__intro') < front.index('class="faq faq-split__list"'),
-    'rangee photo FAQ a 240px': '.faq-cta__photo { grid-area: 2 / 1; min-height: 240px;' in css,
-    'zoom photo FAQ bureau 170%': 'background-position: right 49%; background-size: auto 170%;' in css,
-    'calage de base 135%/23% conserve': 'background-position: right 23%; background-size: auto 135%;' in css,
+    'rangee photo FAQ a 190px (1.40.0)': '.faq-cta__photo { grid-area: 2 / 1; min-height: 190px;' in css,
+    'cadrage FAQ 170%/49% partout (1.40.0)': 'background-position: right 49%; background-size: auto 170%;' in css,
+    'ancien calage 135%/23% retire (1.40.0)': 'background-position: right 23%; background-size: auto 135%;' not in css,
+    'carte FAQ sticky sur ordinateur (1.40.0)': '.faq-split__aside { position: sticky; top: 110px; }' in css,
     'visuel Tarifs masque < 1000px': '@media (max-width: 999.98px) { .tarifs__visual { display: none; } }' in css,
     'texte prestations pleine largeur': 'max-width: 72ch' not in css.split('.services-note {')[1].split('}')[0],
     'carres methode a 220px': '.steps__list { --box: 220px;' in css,

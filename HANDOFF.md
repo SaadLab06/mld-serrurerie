@@ -1,12 +1,22 @@
-# MLD Serrurerie — session handoff
+# MLD Serrurerie: session handoff
 
-**Written 2026-09-07, mis a jour 2026-09-18.** Read this first, then run `php build-preview.php` to confirm the tree is green before touching anything.
+**Written 2026-09-07, mis a jour 2026-09-25.** Read this first, then run `php build-preview.php` to confirm the tree is green before touching anything.
 
 ---
 
 ## 1. Where things stand
 
-- Current version: **1.39.2**, zip at `versions/mld-serrurerie-v1.39.2.zip`.
+- Current version: **1.40.0**, zip at `versions/mld-serrurerie-v1.40.0.zip`. Tout est commite et fusionne dans `main` (PR sur GitHub).
+- 1.40.0 : retours de Gautheier du 24/09. Detail en section 1.0 ci-dessous.
+
+### 1.0 Session du 2026-09-25 (1.39.2 -> 1.40.0) : retours Gautheier
+
+Verifie : 111/111 dans `build-preview.php`, `test-google-reviews.php` et `test-contact-form.php` a 0, zip relu par `tools/verify-zip.py`, mesures JS dans le navigateur (aucune capture).
+
+- **Carte FAQ, telephone : « reduire la hauteur de l'image sans masquer son visage ».** Le retour a la ligne de la 1.39.2 etait bien en ligne (mesure a 375px : 3 lignes). Ce qui ne passait pas, c'est la PHOTO : 300 -> 240px ne se voyait pas, parce qu'a `135% / 23%` le quart haut de la rangee etait du noir pur (6% a 24,5% de la source, au-dessus du crane). On ne pouvait pas raccourcir sans rapetisser le sujet. Solution : le cadrage bureau deja valide, `right 49% / auto 170%`, passe dans la regle de BASE (l'override du palier 960px est supprime), et la rangee passe a **190px**. 190 x 1,70 = 323px dessines contre 240 x 1,35 = 324px avant : le serrurier garde exactement sa taille et sa largeur a l'ecran (bouton inchange), seul le noir au-dessus part. Carte a 375px : 463 -> **413px** (521px avant la 1.39.2). Tranche visible 20,2% a 79,0% : tete (24,5%) et sujet (fin a 77%) entiers. **Ne pas depasser ~175%** : la fenetre repasse sous 77% et coupe le buste.
+- **Carte FAQ, ordinateur : « image en sticky pour qu'elle suive au scroll ».** `.faq-split__aside { position: sticky; top: 110px; }` sous `@media (min-width: 960px) and (min-height: 700px)`. Ca marche sans JS parce que la zone de grille de l'aside couvre les deux rangees (titre + questions) alors que `align-items: start` le laisse a 520px : ~570px de course a 1440x900. Mesure : la carte tient a 110px (58px d'en-tete retracte + air) puis se libere pile quand la liste de questions finit, sans deborder sur la section suivante. La garde `min-height: 700px` evite qu'une carte de 520px collee a 110px sorte de l'ecran sur un portable bas.
+- **Piege :** en mesurant dans un onglet cache, `.reveal` n'est jamais `is-visible` (pas d'IntersectionObserver ni de rAF) : la carte parait collee a 134px, soit 110 + le `translateY(24px)` de l'apparition. Ce n'est pas un bug.
+- `build-preview.php` est en realite **entierement CRLF** et `tools/verify-zip.py` a ete mis a jour (190px, 170%/49% partout, 135%/23% absent, sticky present).
 - 1.39.2 : retours de Gautheier du 18/09, tous des reglages d'image et de mise en page (aucun texte client touche). Detail en section 1.1 ci-dessous.
 - **Nouveau : `tools/`.** Trois scripts qui comblent des manques signales ici depuis des semaines. `tools/hero-phone/build.py` regenere `hero-phone.jpg` (le cadrage avait ete repris trois fois a la main, sans trace) ; `tools/build-zip.py` fabrique le zip par LISTE BLANCHE d'extensions, ce qui rend impossible la fuite du type `.omc` de la 1.39.0 ; `tools/verify-zip.py` relit le zip livrable et echoue s'il manque un des changements. `tools/` est hors de `mld-serrurerie/`, donc jamais empaquete.
 - 1.39.1 : mentions legales completees (9.1 / 9.2, confirme par le client le 16/09/2026) : SIREN 943 292 318, SIRET 943 292 318 00020, contrat d'assurance n° 26076846899 (effet 24/07/2026, attestation valable jusqu'au **31/12/2026 : a remplacer par la nouvelle attestation au renouvellement**). Manquent encore le nom de l'assureur et la couverture geographique. `build-preview.php` rend aussi la page Mentions legales (5 pages).

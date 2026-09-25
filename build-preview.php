@@ -210,10 +210,11 @@ $checks = array(
 		&& strpos( $body, 'Je résous efficacement' ) !== false
 		&& strpos( $body, 'grâce à mes solutions de blindage' ) !== false,
 	// 1.7 : la photo a sa rangee sous le texte, calee en bas a droite, visage entier.
-	'carte FAQ : photo sous le texte, en bas a droite, faq.jpg 1122x2100 (calage 135% / 23%)' =>
+	'carte FAQ : photo sous le texte, en bas a droite, faq.jpg 1122x2100 (calage 170% / 49%, rangee 190px)' =>
 		strpos( $body, 'class="faq-cta__head"' ) < strpos( $body, 'class="faq-cta__photo"' )
 		&& preg_match( '/\.faq-cta \{[^}]*grid-template-rows: auto 1fr/', $css ) === 1
-		&& preg_match( '/\.faq-cta__photo \{[^}]*background-position: right 23%; background-size: auto 135%/', $css ) === 1
+		&& preg_match( '/\.faq-cta__photo \{[^}]*min-height: 190px;[^}]*background-position: right 49%; background-size: auto 170%/', $css ) === 1
+		&& preg_match( '/min-height: 700px\) \{\s*\.faq-split__aside \{ position: sticky; top: 110px; \}/', $css ) === 1
 		&& array_slice( getimagesize( __DIR__ . '/mld-serrurerie/assets/img/faq.jpg' ), 0, 2 ) === array( 1122, 2100 ),
 	'fonds alternes : jamais deux sections identiques de suite' => ( function ( $b ) {
 		preg_match_all( '/<section class="section( section--alt)?[" ]/', $b, $m );

@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * les navigateurs et le CDN gardent l'ancien fichier indefiniment meme apres un purge
  * cote serveur. C'est exactement ce qui est arrive au logo le 07/09/2026.
  */
-define( 'MLD_VER', '1.39.2' );
+define( 'MLD_VER', '1.40.0' );
 
 define( 'MLD_PHONE_DISPLAY', '06 67 88 06 36' );
 define( 'MLD_PHONE_TEL', '+33667880636' );
